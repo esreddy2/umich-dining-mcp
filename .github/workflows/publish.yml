@@ -75,7 +75,7 @@ jobs:
             echo "umich-dining-mcp@${version} is on npm already; nothing to publish."
             exit 0
           fi
-          npm publish --access public --provenance
+          npm publish --access public --provenance || (echo "--- npm debug log ---"; ls /home/runner/.npm/_logs/; cat /home/runner/.npm/_logs/*-debug-0.log 2>/dev/null | tail -50; exit 1)
       - name: Install the publisher of the MCP registry
         run: |
           curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
