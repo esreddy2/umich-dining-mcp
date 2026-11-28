@@ -7,11 +7,11 @@
   "mcpName": "io.github.esreddy2/umich-dining-mcp",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/esreddy2/umich-dining-mcp.git"
+    "url": "git+https://github.com/esreddy2/UMich-dining-mcp.git"
   },
   "homepage": "https://umich-dining-mcp.duckdns.org/mcp",
   "bugs": {
-    "url": "https://github.com/esreddy2/umich-dining-mcp/issues"
+    "url": "https://github.com/esreddy2/UMich-dining-mcp/issues"
   },
   "keywords": [
     "mcp",
