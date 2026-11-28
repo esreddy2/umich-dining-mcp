@@ -38,7 +38,13 @@ jobs:
       # setup-node with registry-url writes an empty _authToken that breaks OIDC;
       # configure the registry only (no token) so npm exchanges the OIDC token.
       - name: Configure npm registry
-        run: printf 'registry=https://registry.npmjs.org/\n' > "${HOME}/.npmrc"
+        run: |
+          npmrc="${NPM_CONFIG_USERCONFIG:-${HOME}/.npmrc}"
+          # Remove any auth line injected by setup-node, then set only the registry.
+          sed -i '/_authToken/d' "${npmrc}" 2>/dev/null || true
+          printf 'registry=https://registry.npmjs.org/\n' > "${npmrc}"
+          echo "Using npmrc: ${npmrc}"
+          cat "${npmrc}"
       - run: npm ci
       - run: npm run build
       - run: npm test
