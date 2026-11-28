@@ -18,6 +18,19 @@ disk and no menu is mirrored.
 | Runtime | Node.js 20.18.1 or newer |
 | Halls | the ten dining halls |
 | Registry | [`io.github.esreddy2/umich-dining-mcp`](https://registry.modelcontextprotocol.io) |
+| Hosted endpoint | `https://umich-dining-mcp.duckdns.org/mcp` |
+
+## Hosted MCP (no installation required)
+
+The public Streamable HTTP endpoint is:
+
+https://umich-dining-mcp.duckdns.org/mcp
+
+Connect a compatible MCP client directly to this URL.
+No npm installation or GitHub download is needed.
+
+The existing npm package remains available for users who
+prefer running the MCP server locally through stdio.
 
 ## Install
 
