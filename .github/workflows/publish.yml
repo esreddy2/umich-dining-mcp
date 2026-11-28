@@ -34,19 +34,13 @@ jobs:
           package-manager-cache: false
       # Trusted publishing needs npm 11.5.1 or later.
       - run: npm install -g npm@11
-      - run: npm --version
       # setup-node with registry-url writes an empty _authToken that breaks OIDC;
       # configure the registry only (no token) so npm exchanges the OIDC token.
       - name: Configure npm registry
         run: |
           npmrc="${NPM_CONFIG_USERCONFIG:-${HOME}/.npmrc}"
-          # Remove any auth line injected by setup-node, then set only the registry.
           sed -i '/_authToken/d' "${npmrc}" 2>/dev/null || true
           printf 'registry=https://registry.npmjs.org/\n' > "${npmrc}"
-          echo "Using npmrc: ${npmrc}"
-          echo "NPM_CONFIG_USERCONFIG=${NPM_CONFIG_USERCONFIG:-<unset>}"
-          echo "ACTIONS_ID_TOKEN_REQUEST_URL=${ACTIONS_ID_TOKEN_REQUEST_URL:-<unset>}"
-          cat "${npmrc}"
       - run: npm ci
       - run: npm run build
       - run: npm test
@@ -75,7 +69,7 @@ jobs:
             echo "umich-dining-mcp@${version} is on npm already; nothing to publish."
             exit 0
           fi
-          npm publish --access public --provenance || (echo "--- npm debug log ---"; ls /home/runner/.npm/_logs/; cat /home/runner/.npm/_logs/*-debug-0.log 2>/dev/null | tail -50; exit 1)
+          npm publish --access public --provenance
       - name: Install the publisher of the MCP registry
         run: |
           curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
