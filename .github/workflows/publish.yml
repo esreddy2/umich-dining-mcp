@@ -55,9 +55,6 @@ jobs:
           fi
           echo "version=${version}" >> "$GITHUB_OUTPUT"
       - name: Publish to npm
-        env:
-          # Do not let an inherited/empty token shadow the OIDC trusted-publishing flow.
-          NODE_AUTH_TOKEN: ""
         run: |
           version="${{ steps.version.outputs.version }}"
           published="$(npm view "umich-dining-mcp@${version}" version 2>/dev/null || true)"
